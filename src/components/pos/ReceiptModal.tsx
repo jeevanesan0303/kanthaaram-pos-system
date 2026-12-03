@@ -119,7 +119,7 @@ export const ReceiptModal: React.FC = () => {
           </div>
 
           {/* Items Table */}
-          <div className="py-3 border-b border-dashed border-gray-300">
+         <div className="receipt-items-section py-3 border-b border-dashed border-gray-300">
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-gray-200 text-gray-500 text-[10px] uppercase">
@@ -148,11 +148,12 @@ export const ReceiptModal: React.FC = () => {
           </div>
 
           {/* Totals Breakdown */}
-          <div className="py-2.5 text-xs space-y-1.5 border-b border-dashed border-gray-300">
-            <div className="flex justify-between text-gray-600">
-              <span>Subtotal</span>
-              <span>{activeReceiptOrder.subtotal.toFixed(2)}</span>
-            </div>
+          {/* Totals Breakdown */}
+<div className="py-2.5 text-xs space-y-1.5 border-b border-dashed border-gray-300">
+  <div className="receipt-subtotal-row flex justify-between text-gray-600">
+    <span>Subtotal</span>
+    <span>{activeReceiptOrder.subtotal.toFixed(2)}</span>
+  </div>
             {activeReceiptOrder.discount > 0 && (
               <div className="flex justify-between text-emerald-600">
                 <span>Discount</span>
@@ -168,8 +169,8 @@ export const ReceiptModal: React.FC = () => {
       <span>{activeReceiptOrder.tax.toFixed(2)}</span>
     </div>
   )}
-
-            <div className="flex justify-between font-black text-sm text-gray-900 pt-1 border-t border-gray-200">
+  
+            <div className="receipt-total-row flex justify-between font-black text-sm text-gray-900 pt-1 border-t border-gray-200">
               <span>Total</span>
              <span className="text-base text-amber-800">
   {activeReceiptOrder.total.toFixed(2)}
@@ -209,15 +210,15 @@ export const ReceiptModal: React.FC = () => {
                 </span>
               </div>
             </div>
-
+         
           </div>
 
           {/* Separate KOT for Takeaway (Parcel) orders */}
           {(activeReceiptOrder.type === 'Takeaway' ||
   activeReceiptOrder.type === 'Dine In') && (
-            <div className="mt-6 pt-6 border-t border-dashed border-gray-400 text-gray-800 font-mono">
+            <div className="kot-print-section mt-6 pt-6 border-t border-dashed border-gray-400 text-gray-800 font-mono">
               {/* Scissors cutting line */}
-              <div className="relative flex justify-center items-center text-[10px] text-gray-400 select-none pb-4 font-sans">
+              <div className="no-print relative flex justify-center items-center text-[10px] text-gray-400 select-none pb-4 font-sans">
                 <span className="absolute left-0 right-0 border-b border-dotted border-gray-300"></span>
                 <span className="bg-white px-2 relative z-10 flex items-center gap-1 font-bold">
                   ✂️ KOT (CUT HERE FOR KITCHEN / COUNTER)
@@ -226,10 +227,6 @@ export const ReceiptModal: React.FC = () => {
 
               {/* KOT Header */}
              <div className="text-center space-y-1 pb-3 border-b border-dashed border-gray-300">
-                <h3 className="font-extrabold text-base text-gray-900 tracking-wider">
-                  KITCHEN ORDER TICKET
-                </h3>
-
                 <p className="text-xl font-black text-gray-950 tracking-widest">
                   KOT #{kotNumber}
                 </p>
