@@ -235,3 +235,115 @@ html.dark * { scrollbar-color: #395048 #101714; }
     color: #000000 !important;
   }
 }
+@media print {
+  /* Start the kitchen ticket on a separate printed page. */
+  #printable-receipt .kot-print-section {
+    break-before: page !important;
+    page-break-before: always !important;
+
+    margin-top: 0 !important;
+    padding-top: 3mm !important;
+    border-top: none !important;
+  }
+}
+/* Compact receipt and KOT — printing only */
+@media print {
+  #printable-receipt {
+    /* Small top/bottom padding; preserve side margins. */
+    padding: 1mm 3mm !important;
+    line-height: 1.2 !important;
+  }
+
+  #printable-receipt p,
+  #printable-receipt h2,
+  #printable-receipt h3 {
+    margin-top: 0 !important;
+    margin-bottom: 1px !important;
+  }
+
+  /* Reduce spaces between stacked lines. */
+  #printable-receipt [class*="space-y-"] > * + * {
+    margin-top: 1px !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Receipt metadata, totals and item sections. */
+  #printable-receipt .py-2\.5,
+  #printable-receipt .py-3 {
+    padding-top: 1mm !important;
+    padding-bottom: 1mm !important;
+  }
+
+  #printable-receipt .pb-3 {
+    padding-bottom: 1mm !important;
+  }
+
+  #printable-receipt .pt-2\.5 {
+    padding-top: 1mm !important;
+  }
+
+  /* Remove the duplicated large gap above the QR code. */
+  #printable-receipt .pt-4 {
+    padding-top: 1mm !important;
+  }
+
+  #printable-receipt .pt-1 {
+    padding-top: 0.5mm !important;
+  }
+
+  /* Compact table rows while keeping item names readable. */
+  #printable-receipt th,
+  #printable-receipt td {
+    padding-top: 0.5mm !important;
+    padding-bottom: 0.5mm !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Preserve the page break that makes the printer cut. */
+  #printable-receipt .kot-print-section {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 1mm !important;
+    padding-bottom: 0 !important;
+    border-top: none !important;
+  }
+}
+@media print {
+  /* Remove CSS space above the receipt. */
+  #printable-receipt {
+    padding-top: 0 !important;
+  }
+
+  #printable-receipt > div:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  #printable-receipt > div:first-child > img {
+    margin-top: 0 !important;
+    margin-bottom: 1mm !important;
+  }
+
+  /* Separator after the item list, before subtotal. */
+  #printable-receipt .receipt-items-section {
+    border-bottom: 1px dashed #000000 !important;
+    padding-bottom: 1mm !important;
+  }
+
+  #printable-receipt .receipt-subtotal-row {
+    padding-top: 0.5mm !important;
+    padding-bottom: 0.5mm !important;
+  }
+
+  /* Separators above and below the total. */
+  #printable-receipt .receipt-total-row {
+    border-top: 1px dashed #000000 !important;
+    border-bottom: 1px dashed #000000 !important;
+    padding-top: 1mm !important;
+    padding-bottom: 1mm !important;
+    margin-top: 1mm !important;
+    margin-bottom: 1mm !important;
+  }
+}
