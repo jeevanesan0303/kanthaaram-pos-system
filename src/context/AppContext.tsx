@@ -1075,13 +1075,7 @@ if (
           // create_pos_order reads the regular product prices from Supabase.
           // Convert per-item offer prices into an order-level discount so the
           // database total exactly matches the POS total, then add manual/combo discount.
-          discount: Math.round((
-            cartDiscount + cart.reduce((sum, item) => {
-              const regular = Number(item.product.price) * item.quantity;
-              const charged = Number(item.price) * item.quantity;
-              return sum + Math.max(0, regular - charged);
-            }, 0)
-          ) * 100) / 100,
+          discount: Math.round(Number(cartDiscount || 0) * 100) / 100,
           taxPercentage: 0,
           orderType: cartOrderType,
           paymentMethod,
